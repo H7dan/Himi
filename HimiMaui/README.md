@@ -4,11 +4,11 @@
 
 ## Open in IDE
 
-From the repository root, open [`For-immigrants.slnx`](../For-immigrants.slnx) in Visual Studio or Rider.
+Open [`HimiMaui.csproj`](HimiMaui.csproj) in Visual Studio or Rider.
 
 ## Run
 
-See [docs/getting-started/android.md](../docs/getting-started/android.md) (English) or [android.ru.md](../docs/getting-started/android.ru.md) (Русский).
+See [docs/getting-started/android.md](../docs/getting-started/android.md).
 
 ```powershell
 cd HimiMaui

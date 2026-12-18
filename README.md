@@ -1,59 +1,71 @@
-# Himi — handbook for immigrants (Poland)
+# Himi — handbook for immigrants in Poland
 
-Himi is a cross-platform **offline-first** mobile app that helps immigrants in Poland find practical information: handbook articles, first-step checklists, emergency contacts, cached news, and optional **AI chat/translation** via a local demo server.
-
-> **Disclaimer:** Educational/demo project. Not legal advice.
+Himi is an offline-first Android app (built with .NET MAUI) that helps immigrants in Poland find practical information: handbook articles, first-step checklists, emergency contacts and news. An optional local AI server adds a chat assistant and translation.
 
 ## Features
 
-| Area | Description |
-|------|-------------|
-| **Handbook** | Categorized articles in `ua`, `pl`, `ru` — bundled offline |
-| **First steps** | Checklists with persistent progress |
-| **News** | Cached articles from gov.pl sources |
-| **AI** | Chat, article Q&A, news translation (local Ollama + FastAPI, or stub mode) |
-
-## Quick start
-
-```powershell
-# 1) Validate handbook content (from repo root)
-powershell -ExecutionPolicy Bypass -File .\tools\validate_content.ps1
-
-# 2) Run on Android
-cd HimiMaui
-dotnet build -t:Run -f net10.0-android
-
-# 3) Optional — start AI server
-cd ai-server
-docker compose up --build -d
-```
-
-Detailed guides: **[docs/](docs/README.md)**
-
-## Repository map
-
-| Path | Purpose |
-|------|---------|
-| [`HimiMaui/`](HimiMaui/) | .NET MAUI client (Android, iOS, Windows, Mac) |
-| [`ai-server/`](ai-server/) | Python FastAPI + Ollama orchestrator |
-| [`docs/`](docs/) | Architecture, getting started, testing |
-| [`tools/`](tools/) | Content validation scripts |
-| [`HimiMaui/Content/`](HimiMaui/Content/) | Handbook `index.json` + Markdown articles |
+| Area | What it does |
+|------|--------------|
+| **Handbook** | Articles grouped by category, bundled in the app (works offline) |
+| **Localization** | UI and content in Ukrainian (`ua`), Polish (`pl`) and Russian (`ru`), switchable in the app |
+| **First steps** | Checklists; progress is saved on the device |
+| **Contacts** | Emergency and useful contacts |
+| **News** | Loads news from gov.pl sources and caches it for offline reading |
+| **AI assistant** | Chat, questions about an article, and news translation through the local AI server |
+| **Stub mode** | Toggle on the home screen: AI features return placeholder answers, so the app can be tried without the server |
 
 ## Tech stack
 
-- **Client:** .NET MAUI, C#, MVVM, XAML, Markdig
-- **AI (optional):** FastAPI, Ollama (`qwen2.5:7b`), Docker Compose
-- **Storage:** Bundled content + on-device app data (news cache, chat history, checklist progress)
+- **App:** .NET 10 MAUI, C#, XAML, MVVM, Markdig (Markdown rendering), AngleSharp (news parsing)
+- **AI server (`ai-server/`):** Python, FastAPI, Ollama with the `qwen2.5:7b` model, Docker Compose
+- **Storage:** content bundled with the app; news cache, chat history and checklist progress stored on the device
 
-## Development
+## Run the app on an Android emulator
 
-Open [`For-immigrants.slnx`](For-immigrants.slnx) in **Visual Studio** or **Rider**, or use the CLI (see [docs/getting-started/android.md](docs/getting-started/android.md)).
+Requirements: .NET 10 SDK, MAUI workload (`dotnet workload install maui`), Android SDK with an emulator (AVD), JDK.
 
-Before a release, run the [smoke test checklist](docs/testing/smoke-test.md).
+```powershell
+# 1) Start an emulator (use a name from `emulator -list-avds`)
+& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd Medium_Phone_API_36.0
 
-Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+# 2) Build, install and launch the app
+cd HimiMaui
+dotnet build -t:Run -f net10.0-android
+```
 
-## License
+The handbook, checklists and contacts work without the AI server. News needs internet access the first time.
+Step-by-step guide with troubleshooting: [docs/getting-started/android.md](docs/getting-started/android.md).
 
-MIT — see [LICENSE](LICENSE).
+## Run the AI server (optional)
+
+Requires Docker.
+
+```powershell
+cd ai-server
+docker compose up --build -d
+docker exec -it ai-server-ollama-1 ollama pull qwen2.5:7b   # first time only
+curl http://localhost:8000/health
+```
+
+The Android emulator reaches the server at `http://10.0.2.2:8000`. More details: [ai-server/README.md](ai-server/README.md).
+
+## Tests and checks
+
+- There are no automated unit tests yet.
+- `tools/validate_content.ps1` checks handbook content (`index.json` and Markdown files). GitHub Actions runs it on every push and pull request to `main`:
+
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\tools\validate_content.ps1
+  ```
+
+- Manual checklist before a release: [docs/testing/smoke-test.md](docs/testing/smoke-test.md).
+
+## Project structure
+
+| Path | Purpose |
+|------|---------|
+| [`HimiMaui/`](HimiMaui/) | .NET MAUI app: `Pages/` (screens), `ViewModels/`, `Services/`, `Models/` |
+| [`HimiMaui/Content/`](HimiMaui/Content/) | Handbook content: `index.json` and Markdown articles |
+| [`ai-server/`](ai-server/) | FastAPI orchestrator and Ollama (chat, article Q&A, translation) |
+| [`docs/`](docs/README.md) | Architecture, setup guides, testing |
+| [`tools/`](tools/) | Content validation script |

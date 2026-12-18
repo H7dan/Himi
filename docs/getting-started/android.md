@@ -64,6 +64,5 @@ dotnet build -t:Run -f net10.0-android -p:JavaSdkDirectory="$env:JAVA_HOME"
 
 ## IDE
 
-Open [`For-immigrants.slnx`](../../For-immigrants.slnx) in Visual Studio or Rider, select the Android target, and run.
+Open [`HimiMaui/HimiMaui.csproj`](../../HimiMaui/HimiMaui.csproj) in Visual Studio or Rider, select the Android target, and run.
 
-Russian version: [android.ru.md](android.ru.md).

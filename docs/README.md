@@ -7,7 +7,6 @@ Start here if you are new to the repository.
 | Guide | Description |
 |-------|-------------|
 | [Android (English)](getting-started/android.md) | Build and run the MAUI app on an Android emulator (Windows) |
-| [Android (Русский)](getting-started/android.ru.md) | То же на русском |
 | [AI server](getting-started/ai-server.md) | Local FastAPI + Ollama setup for chat and translation |
 
 ## Reference
