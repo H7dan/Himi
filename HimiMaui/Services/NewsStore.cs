@@ -40,8 +40,16 @@ public sealed class NewsStore : INewsStore
 			return new NewsIndex(SchemaVersion, Array.Empty<NewsItem>());
 
 		var json = await File.ReadAllTextAsync(IndexPath, cancellationToken);
-		return JsonSerializer.Deserialize<NewsIndex>(json, JsonOptions)
-			?? new NewsIndex(SchemaVersion, Array.Empty<NewsItem>());
+		try
+		{
+			return JsonSerializer.Deserialize<NewsIndex>(json, JsonOptions)
+				?? new NewsIndex(SchemaVersion, Array.Empty<NewsItem>());
+		}
+		catch (JsonException)
+		{
+			// A half-written index (app killed during save) must not crash the news page; the next refresh rewrites it.
+			return new NewsIndex(SchemaVersion, Array.Empty<NewsItem>());
+		}
 	}
 
 	public async Task SaveIndexAsync(NewsIndex index, CancellationToken cancellationToken = default)

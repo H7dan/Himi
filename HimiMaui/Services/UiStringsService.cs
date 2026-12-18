@@ -30,10 +30,16 @@ public interface IUiStringsService : INotifyPropertyChanged
 
 	string NewsPageTitle { get; }
 	string NewsSearchPlaceholder { get; }
+	string NewsNoConnection { get; }
 	string ConnectionFailed { get; }
 	string ServerError { get; }
 	string ArticleContextMissing { get; }
 	string HandbookSearchPlaceholder { get; }
+	string HandbookSubtitle { get; }
+
+	string FirstStepsSubtitle { get; }
+	string ChecklistTitle { get; }
+	string ChecklistOpenDetails { get; }
 }
 
 public sealed class UiStringsService : IUiStringsService
@@ -104,7 +110,28 @@ public sealed class UiStringsService : IUiStringsService
 		"Поиск по заголовку"
 	);
 
+	public string NewsNoConnection => L(
+		"Немає з'єднання з інтернетом. Показано збережені новини.",
+		"Brak połączenia z internetem. Pokazano zapisane wiadomości.",
+		"Нет соединения с интернетом. Показаны сохранённые новости."
+	);
+
 	public string HandbookSearchPlaceholder => L("Пошук", "Szukaj", "Поиск");
+
+	public string HandbookSubtitle => L(
+		"Оберіть тему, щоб відкрити статті.",
+		"Wybierz temat, aby otworzyć artykuły.",
+		"Выберите тему, чтобы открыть статьи."
+	);
+
+	public string FirstStepsSubtitle => L(
+		"Оберіть чек-лист, щоб почати.",
+		"Wybierz listę kontrolną, aby zacząć.",
+		"Выберите чек-лист, чтобы начать."
+	);
+
+	public string ChecklistTitle => L("Чек-лист", "Lista kontrolna", "Чек-лист");
+	public string ChecklistOpenDetails => L("Детальніше", "Szczegóły", "Подробнее");
 
 	public string ConnectionFailed => L(
 		"Немає з'єднання з AI-сервером. Перевірте Docker і що stub вимкнено.",

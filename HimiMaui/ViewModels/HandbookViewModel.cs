@@ -17,6 +17,7 @@ public sealed class HandbookViewModel : INotifyPropertyChanged
 {
 	private readonly IContentRepository _contentRepository;
 	private readonly ILanguageService _languageService;
+	private readonly IUiStringsService _strings;
 
 	private bool _isLoading;
 
@@ -35,15 +36,28 @@ public sealed class HandbookViewModel : INotifyPropertyChanged
 		}
 	}
 
-	public HandbookViewModel(IContentRepository contentRepository, ILanguageService languageService)
+	public string Title => _strings.HomeHandbook;
+	public string Subtitle => _strings.HandbookSubtitle;
+
+	public HandbookViewModel(
+		IContentRepository contentRepository,
+		ILanguageService languageService,
+		IUiStringsService strings)
 	{
 		_contentRepository = contentRepository;
 		_languageService = languageService;
+		_strings = strings;
 
 		_languageService.PropertyChanged += (_, e) =>
 		{
 			if (e.PropertyName == nameof(ILanguageService.CurrentLanguage))
 				_ = LoadAsync();
+		};
+
+		_strings.PropertyChanged += (_, _) =>
+		{
+			OnPropertyChanged(nameof(Title));
+			OnPropertyChanged(nameof(Subtitle));
 		};
 	}
 

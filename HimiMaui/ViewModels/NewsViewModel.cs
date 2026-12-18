@@ -88,6 +88,11 @@ public sealed class NewsViewModel : INotifyPropertyChanged
 			_all = (await _news.RefreshAsync()).ToList();
 			ApplyFilter();
 		}
+		catch (Exception ex) when (ex is System.Net.WebException or HttpRequestException or IOException or TaskCanceledException)
+		{
+			// Offline: keep the cached list and tell the user instead of crashing.
+			await Shell.Current.DisplayAlertAsync(_strings.Error, _strings.NewsNoConnection, _strings.Ok);
+		}
 		finally
 		{
 			IsLoading = false;

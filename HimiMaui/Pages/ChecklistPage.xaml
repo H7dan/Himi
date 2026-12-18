@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Himi.Pages.ChecklistPage"
+    x:Name="ChecklistRoot"
     Title="{Binding Title}">
 
     <ScrollView>
@@ -30,7 +31,8 @@
                                             <VerticalStackLayout Grid.Column="1" Spacing="4">
                                                 <Label Text="{Binding Text}" LineBreakMode="WordWrap" />
 
-                                                <Button Text="Open details"
+                                                <!-- Item templates bind to the item; the label lives on the page view model. -->
+                                                <Button Text="{Binding Source={x:Reference ChecklistRoot}, Path=BindingContext.OpenDetailsLabel}"
                                                         FontSize="14"
                                                         Padding="0"
                                                         BackgroundColor="Transparent"
