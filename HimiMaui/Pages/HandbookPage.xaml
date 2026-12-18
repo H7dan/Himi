@@ -3,12 +3,12 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Himi.Pages.HandbookPage"
-    Title="Handbook">
+    Title="{Binding Title}">
 
     <Grid Padding="16" RowDefinitions="Auto,*" RowSpacing="12">
         <VerticalStackLayout Grid.Row="0" Spacing="4">
-            <Label Text="Handbook" FontSize="24" FontAttributes="Bold" />
-            <Label Text="Choose a topic to open articles." Opacity="0.8" />
+            <Label Text="{Binding Title}" FontSize="24" FontAttributes="Bold" />
+            <Label Text="{Binding Subtitle}" Opacity="0.8" />
         </VerticalStackLayout>
 
         <CollectionView Grid.Row="1"

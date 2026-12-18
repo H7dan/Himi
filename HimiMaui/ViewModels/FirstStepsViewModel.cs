@@ -18,6 +18,7 @@ public sealed class FirstStepsViewModel : INotifyPropertyChanged
 {
 	private readonly IContentRepository _contentRepository;
 	private readonly ILanguageService _languageService;
+	private readonly IUiStringsService _strings;
 
 	private bool _isLoading;
 
@@ -36,15 +37,28 @@ public sealed class FirstStepsViewModel : INotifyPropertyChanged
 		}
 	}
 
-	public FirstStepsViewModel(IContentRepository contentRepository, ILanguageService languageService)
+	public string Title => _strings.HomeFirstSteps;
+	public string Subtitle => _strings.FirstStepsSubtitle;
+
+	public FirstStepsViewModel(
+		IContentRepository contentRepository,
+		ILanguageService languageService,
+		IUiStringsService strings)
 	{
 		_contentRepository = contentRepository;
 		_languageService = languageService;
+		_strings = strings;
 
 		_languageService.PropertyChanged += (_, e) =>
 		{
 			if (e.PropertyName == nameof(ILanguageService.CurrentLanguage))
 				_ = LoadAsync();
+		};
+
+		_strings.PropertyChanged += (_, _) =>
+		{
+			OnPropertyChanged(nameof(Title));
+			OnPropertyChanged(nameof(Subtitle));
 		};
 	}
 

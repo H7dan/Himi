@@ -40,8 +40,9 @@ public sealed class ChecklistViewModel : INotifyPropertyChanged
 	private readonly IContentRepository _contentRepository;
 	private readonly ILanguageService _languageService;
 	private readonly IChecklistProgressStore _progress;
+	private readonly IUiStringsService _strings;
 
-	private string _title = "Checklist";
+	private string _title = string.Empty;
 	private bool _isLoading;
 	private string? _checklistId;
 	private Dictionary<string, Article> _articlesById = new();
@@ -73,20 +74,26 @@ public sealed class ChecklistViewModel : INotifyPropertyChanged
 		}
 	}
 
+	public string OpenDetailsLabel => _strings.ChecklistOpenDetails;
+
 	public ChecklistViewModel(
 		IContentRepository contentRepository,
 		ILanguageService languageService,
-		IChecklistProgressStore progress)
+		IChecklistProgressStore progress,
+		IUiStringsService strings)
 	{
 		_contentRepository = contentRepository;
 		_languageService = languageService;
 		_progress = progress;
+		_strings = strings;
 
 		_languageService.PropertyChanged += (_, e) =>
 		{
 			if (e.PropertyName == nameof(ILanguageService.CurrentLanguage))
 				_ = LoadAsync(_checklistId);
 		};
+
+		_strings.PropertyChanged += (_, _) => OnPropertyChanged(nameof(OpenDetailsLabel));
 	}
 
 	public async Task LoadAsync(string? checklistId)
@@ -110,7 +117,7 @@ public sealed class ChecklistViewModel : INotifyPropertyChanged
 			var checklist = index.Checklists.FirstOrDefault(c => c.Lang == lang && c.Id == checklistId);
 			if (checklist is null)
 			{
-				Title = "Checklist";
+				Title = _strings.ChecklistTitle;
 				Sections.Clear();
 				return;
 			}

@@ -21,7 +21,7 @@ public sealed class HandbookCategoryViewModel : INotifyPropertyChanged
 	private readonly ILanguageService _languageService;
 	private readonly IUiStringsService _strings;
 
-	private string _title = "Handbook";
+	private string _title = string.Empty;
 	private bool _isLoading;
 	private string _searchText = string.Empty;
 	private string? _categoryId;
@@ -99,7 +99,7 @@ public sealed class HandbookCategoryViewModel : INotifyPropertyChanged
 			var lang = _languageService.CurrentLanguage;
 
 			var category = index.Categories.FirstOrDefault(c => c.Id == categoryId);
-			Title = category is null ? "Handbook" : LocalizeCategoryTitle(lang, category.Id, category.Title);
+			Title = category is null ? _strings.HomeHandbook : LocalizeCategoryTitle(lang, category.Id, category.Title);
 
 			_all = index.Articles
 				.Where(a => a.Lang == lang && a.CategoryId == categoryId)
