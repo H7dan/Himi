@@ -29,6 +29,9 @@ Desktop.ini
 .tmp_docx/
 .tmp_docx_src.zip
 
+# Understand Anything — local knowledge graph and analysis scratch
+.understand-anything/
+
 # Local learning notes (keep on this machine)
 HimiMaui/_learning/
 
